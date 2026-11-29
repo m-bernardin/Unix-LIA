@@ -1,7 +1,15 @@
 #!/bin/bash 
 user=$(whoami)
-read -p "enter the url for your new radio station: " url
-read -p "enter a name for your new radio station: "  name
+if [ -n "$1" ] ; then
+	url="$1"
+else
+	read -p "enter the url for your new radio station: " url
+fi
+if [ -n "$2" ] ; then
+	name="$2"
+else
+	read -p "enter a name for your new radio station: "  name
+fi
 exists=false
 for file in /opt/Unix-LIA/Radios/*; do
 	echo "$file"
