@@ -13,7 +13,9 @@ case $COMMAND in
     cvlc /home/$(whoami)/Radios/$TARGET.m3u &
   ;;
   "stop"|"s")
-    echo stopping radio
+    VLC_PID=$(ps | grep vlc | awk '{print $1}')
+    kill $VLC_PID
+    echo Stopped playing...
   ;;
   "volume"|"v")
     setvolume
