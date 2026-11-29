@@ -10,7 +10,9 @@ case $COMMAND in
     echo Please enter an option to play
     echo "$RADIOS"
     read TARGET
-    cvlc /home/$(whoami)/Radios/$TARGET.m3u &
+    cvlc /home/$(whoami)/Radios/$TARGET.m3u > /tmp/radioPlayStatus 2>&1 &
+    sleep 1
+    grep -q 'cannot open file' /tmp/radioPlayStatus && echo Error playing... Did you enter the name correctly? || echo "Now playing $TARGET!"
   ;;
   "stop"|"s")
     VLC_PID=$(ps | grep vlc | awk '{print $1}')
