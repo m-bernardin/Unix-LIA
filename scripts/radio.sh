@@ -3,7 +3,7 @@ echo What would you like to do?
 read COMMAND
 case $COMMAND in
   "add"|"a")
-    addradio
+    addradio $2 $3
   ;;
   "play"|"p")
     RADIOS=$(ls /home/$(whoami)/Radios/|sed 's/.m3u//g')
@@ -18,7 +18,7 @@ case $COMMAND in
     echo Stopped playing...
   ;;
   "volume"|"v")
-    setvolume
+    setvolume $2
   ;;
   "newuser"|"n")
     newuser
