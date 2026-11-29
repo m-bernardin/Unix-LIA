@@ -3,7 +3,7 @@ echo What would you like to do?
 read COMMAND
 case $COMMAND in
   "add"|"a")
-    echo adding radio
+    addradio
   ;;
   "play"|"p")
     echo playing radio
@@ -12,10 +12,10 @@ case $COMMAND in
     echo stopping radio
   ;;
   "volume"|"v")
-    echo adjusting volume
+    setvolume
   ;;
   "newuser"|"n")
-    echo adding user
+    newuser
   ;;
   *)
     echo ==== radio HELP page ====
