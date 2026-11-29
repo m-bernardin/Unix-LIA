@@ -6,7 +6,11 @@ case $COMMAND in
     addradio
   ;;
   "play"|"p")
-    echo playing radio
+    RADIOS=$(ls /home/$(whoami)/Radios/|sed 's/.m3u//g')
+    echo Please enter an option to play
+    echo "$RADIOS"
+    read TARGET
+    cvlc /home/$(whoami)/Radios/$TARGET.m3u &
   ;;
   "stop"|"s")
     echo stopping radio
