@@ -11,7 +11,7 @@ case $COMMAND in
     echo Connections
     echo $CONNECTIONS
     if [ -z "$2" ]; then
-      echo Enter a connection name to connect to.
+      echo Enter a connection name to connect to:
       read CONNECTION_TARGET
     else
       CONNECTION_TARGET=$2
@@ -34,9 +34,9 @@ case $COMMAND in
   ;;
   "add"|"a")
     if [ -z "$2" ]; then
-    echo ==== Available connections ====
-    nmcli d w l | grep -v "$CONNECTIONS" | grep -vE "\-\-|BSSID" | awk '{print $2,$8}'
-      echo Enter a connection name to connect to.
+      echo ==== Available connections ====
+      nmcli d w l | grep -v "$CONNECTIONS" | grep -vE "\-\-|BSSID" | awk '{print $2,$8}'
+      echo Enter a connection name to connect to:
       read CONNECTION_TARGET
     else
       CONNECTION_TARGET=$2
@@ -47,7 +47,7 @@ case $COMMAND in
     echo Connections
     echo $CONNECTIONS
     if [ -z "$2" ]; then
-      echo Enter connection name to delete
+      echo Enter connection name to delete:
       read DELETION_TARGET 
     else
       DELETION_TARGET=$2
@@ -73,10 +73,19 @@ case $COMMAND in
   ;;
   *)
     echo ==== wificonfig HELP page ====
-    echo connect -\> Connect to a WiFi network.
-    echo disconnect -\> Disconnect from WiFi.
-    echo add -\> Add new WiFi connection.
-    echo delete -\> Delete a WiFi connection.
-    echo status -\> Gets current WiFi connection status.
+    echo "(c)onnect -\> Connect to a WiFi network."
+    echo "USAGE: wificonfig (c)onnect [CONNECTIONNAME]"
+    echo
+    echo "(di)sconnect -\> Disconnect from WiFi."
+    echo "USAGE: wificonfig (di)sconnect"
+    echo
+    echo "(a)dd -\> Add new WiFi connection."
+    echo "USAGE: wificonfig (a)dd [CONNECTIONNAME]"
+    echo
+    echo "(del)ete -\> Delete a WiFi connection."
+    echo "USAGE: wificonfig (del)ete [CONNECTIONNAME]"
+    echo
+    echo "(s)tatus -\> Gets current WiFi connection status."
+    echo "USAGE: wificonfig (s)tatus"
 esac
 echo 
