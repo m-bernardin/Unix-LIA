@@ -18,7 +18,11 @@ case $COMMAND in
     echo adding user
   ;;
   *)
-    echo help
+    echo ==== radio HELP page ====
+    echo "(a)dd -\> add a new radio station"
+    echo "(p)lay -\> playing a radio station"
+    echo "(s)top -\> stop playing current radio station"
+    echo "(v)olume -\> adjust radio volume"
   ;;
 esac
 echo
