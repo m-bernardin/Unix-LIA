@@ -1,15 +1,23 @@
 #!/bin/bash
-echo What would you like to do?
-read COMMAND
+if [ -z "$1" ]; then
+  echo What would you like to do?
+  read COMMAND
+else
+  COMMAND=$1
+fi
 case $COMMAND in
   "add"|"a")
     addradio $2 $3
   ;;
   "play"|"p")
     RADIOS=$(ls /home/$(whoami)/Radios/|sed 's/.m3u//g')
-    echo Please enter an option to play
-    echo "$RADIOS"
-    read TARGET
+    if [ -z "$2" ]; then
+      echo Please enter an option to play
+      echo "$RADIOS"
+      read TARGET
+    else
+      TARGET=$2
+    fi
     cvlc /home/$(whoami)/Radios/$TARGET.m3u > /tmp/radioPlayStatus 2>&1 &
     sleep 1
     grep -q 'cannot open file' /tmp/radioPlayStatus && echo Error playing... Did you enter the name correctly? || echo "Now playing $TARGET!"
