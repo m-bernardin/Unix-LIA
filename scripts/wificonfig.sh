@@ -7,7 +7,7 @@ else
   COMMAND=$1
 fi
 case $COMMAND in 
-  "connect")
+  "connect"|"c")
     echo Connections
     echo $CONNECTIONS
     if [ -z "$2" ]; then
@@ -23,7 +23,7 @@ case $COMMAND in
       echo Error connecting... Did you enter the name correctly?
     fi
   ;;
-  "disconnect")
+  "disconnect"|"di")
     ACTIVE_CONNECTION_UUID=$(nmcli c s | grep -vE '\-\-|lo' | awk '{print $2}' | grep -v 'UUID')
     DISCONNECT_STATUS=$(nmcli c down uuid $ACTIVE_CONNECTION_UUID)
     if [[ $DISCONNECT_STATUS == *"deactivated"* ]]; then 
@@ -32,7 +32,7 @@ case $COMMAND in
       echo Error disconnecting... Are you connected to a network?
     fi
   ;;
-  "add")
+  "add"|"a")
     if [ -z "$2" ]; then
     echo ==== Available connections ====
     nmcli d w l | grep -v "$CONNECTIONS" | grep -vE "\-\-|BSSID" | awk '{print $2,$8}'
@@ -43,7 +43,7 @@ case $COMMAND in
     fi
     nmcli d w c $CONNECTION_TARGET --ask
   ;;
-  "delete")
+  "delete"|"del")
     echo Connections
     echo $CONNECTIONS
     if [ -z "$2" ]; then
@@ -59,7 +59,7 @@ case $COMMAND in
       echo Connection successfully deleted!
     fi
   ;;
-  "status")
+  "status"|"s")
     GENERAL_STATUS=$(nmcli g s | grep -E '[a-z]')
     STATUS_STATE=$(awk '{print $1}' <<< $GENERAL_STATUS)
     STATUS_CONNECTIVITY=$(awk '{print $2}' <<< $GENERAL_STATUS)
