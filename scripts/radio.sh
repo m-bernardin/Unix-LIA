@@ -36,9 +36,19 @@ case $COMMAND in
   *)
     echo ==== radio HELP page ====
     echo "(a)dd -\> add a new radio station"
+    echo "USAGE: radio (a)dd [URL] [RADIONAME]"
+    echo
     echo "(p)lay -\> playing a radio station"
+    echo "USAGE: radio (p)lay [RADIONAME]"
+    echo
     echo "(s)top -\> stop playing current radio station"
+    echo "USAGE: radio (s)top"
+    echo
     echo "(v)olume -\> adjust radio volume"
+    echo "USAGE: radio (v)olume [NEWVOLUME]"
+    echo
+    echo "(n)ewuser -\> add a new radio user"
+    echo "USAGE: radio (n)ewuser [USERNAME]" 
   ;;
 esac
 echo
