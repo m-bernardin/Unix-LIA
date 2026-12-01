@@ -1,1 +1,75 @@
 #!/bin/bash
+
+INSTALL_DIR="/opt/Unix/LIA"
+LINK_DIR="/usr/local/bin"
+GROUP="radio"
+SCRIPTS_DIR="$(dirname "$(realpath "$0")")"
+
+echo "$INSTALL_DIR"
+echo "$LINK_DIR"
+echo "$GROUP"
+echo "$SCRIPTS_DIR"
+
+#create radio group
+if ! getent group "$GROUP" > /dev/null; then 
+groupadd "$GROUP"
+fi
+
+#check permisssion for root
+if [ "$EUID" -ne 0 ]; then
+echo "Run this script on root"
+exit 1
+fi
+
+#check location for projrct
+if [ ! -d "$SCRIPTS_DIR/../Radios" ]; then 
+echo "Project folder not found"
+exit 1 
+
+#create directories
+mkdir -p "$INSTALL_DIR/radios"
+mkdir -p "$LINK_DIR"
+
+#remove .sh and copy scrips
+for script in "$SCRIPTS_DIR"/*.sh; do
+name=$(basename "$script" .sh)
+if [ "$name" = "install" ]; then
+continue
+fi
+cp "$script" "$INSTALL_DIR/$name"
+
+chown root:"$GROUP" "$INSTALL_DIR/$name"
+chmod 750 "$INSTALL_DIR/$name"
+
+#create symblic links
+ln -s "$INSTALL_DIR/$name" "$LINK_DIR/$name"
+
+done 
+
+#copy radio station file
+cp "$SCRIPTS_DIR/../Radios/"*.m3u "$INSTALL_DIR/radios/" 
+#create 1st user
+read -p "Enter username:" username
+useradd -m -G "$GROUP" "$username"
+passwd "$username"
+#personal directory 
+mkdir -p "/home/$username/radios"
+chown "$username":"$GROUP" "/home/$username/radios"
+
+#Connect radio folders
+for station in "$INSTALL_DIR/radios/"*.m3u; do
+ln -s "$station" "/home/$username/radios/"
+done
+
+#Directory permisssions
+chown root:"$GROUP" "$INSTALL_DIR"
+chmod 750 "$INSTALL_DIR"
+chown root:"$GROUP" "$INSTALL_DIR/radios"
+chmod 770 "$INSTALL_DIR/radios"
+chmod 750 "/home/$username/radios"
+
+#permission for directory 
+chown root:"$GROUP" "$INSTALL_DOR/radio/"*.m3u
+chmod 660 "$INSTALL_DIR/radio/"*.m3u
+
+
