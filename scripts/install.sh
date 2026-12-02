@@ -1,6 +1,6 @@
 #!/bin/bash
 
-INSTALL_DIR="/opt/Unix/LIA"
+INSTALL_DIR="/opt/Unix-LIA"
 LINK_DIR="/usr/local/bin"
 GROUP="radio"
 SCRIPTS_DIR="$(dirname "$(realpath "$0")")"
@@ -10,21 +10,22 @@ echo "$LINK_DIR"
 echo "$GROUP"
 echo "$SCRIPTS_DIR"
 
-#create radio group
-if ! getent group "$GROUP" > /dev/null; then 
-groupadd "$GROUP"
-fi
-
 #check permisssion for root
 if [ "$EUID" -ne 0 ]; then
 echo "Run this script on root"
 exit 1
 fi
 
+#create radio group
+if ! getent group "$GROUP" > /dev/null; then 
+groupadd "$GROUP"
+fi
+
 #check location for projrct
 if [ ! -d "$SCRIPTS_DIR/../Radios" ]; then 
 echo "Project folder not found"
 exit 1 
+fi
 
 #create directories
 mkdir -p "$INSTALL_DIR/radios"
@@ -47,7 +48,7 @@ ln -s "$INSTALL_DIR/$name" "$LINK_DIR/$name"
 done 
 
 #copy radio station file
-cp "$SCRIPTS_DIR/../Radios/"*.m3u "$INSTALL_DIR/radios/" 
+cp "$SCRIPTS_DIR/../Radios/"*.m3u "$INSTALL_DIR/Radios/" 
 #create 1st user
 read -p "Enter username:" username
 useradd -m -G "$GROUP" "$username"
@@ -69,7 +70,7 @@ chmod 770 "$INSTALL_DIR/radios"
 chmod 750 "/home/$username/radios"
 
 #permission for directory 
-chown root:"$GROUP" "$INSTALL_DOR/radio/"*.m3u
+chown root:"$GROUP" "$INSTALL_DIR/radio/"*.m3u
 chmod 660 "$INSTALL_DIR/radio/"*.m3u
 
 
