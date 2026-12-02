@@ -1,7 +1,11 @@
 #!/bin/bash
-
-echo "Enter the username:"
-read name
-useradd -m $name
-mkdir "/home/$name/Radio"
-
+if [ -z "$1" ]; then
+  echo "Enter the username:"
+  read NAME
+else
+  NAME=$1
+fi
+useradd -m $NAME
+mkdir "/home/$NAME/Radio"
+gpasswd -a $NAME radio
+echo Added $NAME!

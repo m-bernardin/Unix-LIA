@@ -30,7 +30,7 @@ case $COMMAND in
     setvolume $2
   ;;
   "newuser"|"n")
-    newuser
+    newuser $2
   ;;
   *)
     echo ==== radio HELP page ====
