@@ -10,7 +10,7 @@ case $COMMAND in
     addradio $2 $3
   ;;
   "play"|"p")
-    RADIOS=$(ls /home/$(whoami)/Radios/|sed 's/.m3u//g')
+    RADIOS=$(ls /home/$(whoami)/Radios/*.m3u|sed 's/.m3u//g')
     if [ -z "$2" ]; then
       echo Please enter an option to play
       echo "$RADIOS"
@@ -23,8 +23,7 @@ case $COMMAND in
     grep -q 'cannot open file' /tmp/radioPlayStatus && echo Error playing... Did you enter the name correctly? || echo "Now playing $TARGET!"
   ;;
   "stop"|"s")
-    VLC_PID=$(ps | grep vlc | awk '{print $1}')
-    kill $VLC_PID
+    pkill vlc
     echo Stopped playing...
   ;;
   "volume"|"v")
