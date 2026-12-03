@@ -28,7 +28,7 @@ exit 1
 fi
 
 #create directories
-mkdir -p "$INSTALL_DIR/radios"
+mkdir -p "$INSTALL_DIR/Radios"
 mkdir -p "$LINK_DIR"
 
 #remove .sh and copy scrips
@@ -54,23 +54,23 @@ read -p "Enter username:" username
 useradd -m -G "$GROUP" "$username"
 passwd "$username"
 #personal directory 
-mkdir -p "/home/$username/radios"
-chown "$username":"$GROUP" "/home/$username/radios"
+mkdir -p "/home/$username/Radios"
+chown "$username":"$GROUP" "/home/$username/Radios"
 
 #Connect radio folders
-for station in "$INSTALL_DIR/radios/"*.m3u; do
-ln -s "$station" "/home/$username/radios/"
+for station in "$INSTALL_DIR/Radios/"*.m3u; do
+ln -s "$station" "/home/$username/Radios/"
 done
 
 #Directory permisssions
 chown root:"$GROUP" "$INSTALL_DIR"
 chmod 750 "$INSTALL_DIR"
-chown root:"$GROUP" "$INSTALL_DIR/radios"
-chmod 770 "$INSTALL_DIR/radios"
-chmod 750 "/home/$username/radios"
+chown root:"$GROUP" "$INSTALL_DIR/Radios"
+chmod 770 "$INSTALL_DIR/Radios"
+chmod 750 "/home/$username/Radios"
 
 #permission for directory 
-chown root:"$GROUP" "$INSTALL_DIR/radio/"*.m3u
-chmod 660 "$INSTALL_DIR/radio/"*.m3u
+chown root:"$GROUP" "$INSTALL_DIR/Radios/"*.m3u
+chmod 660 "$INSTALL_DIR/Radio/"*.m3u
 
 
