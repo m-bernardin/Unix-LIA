@@ -6,6 +6,6 @@ else
   NAME=$1
 fi
 useradd -m $NAME
-mkdir "/home/$NAME/Radio"
+mkdir "/home/$NAME/Radios"
 gpasswd -a $NAME radio
 echo Added $NAME!
