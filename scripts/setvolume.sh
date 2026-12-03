@@ -6,7 +6,7 @@ else
 	volume=$1
 fi
 
-if ! [[ "$volume" =~ ^[0-9]+$ ]] || (( volume < 1 || volume > 100 )); then
+if ! [[ "$volume" =~ ^[0-9]+$ ]] || (( volume <= 0 || volume >= 100 )); then
     echo "Invalid volume."
     exit 1
 fi
